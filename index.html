@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sree Vaibavi V | Full-Stack Developer, DSA &amp; Defence-Tech</title>
+    <meta name="description" content="Portfolio of Sree Vaibavi V - Computer Science Engineering Student, Aspiring Software Engineer, Full-Stack Developer, DSA &amp; Defence-Tech Enthusiast.">
+    <link rel="canonical" href="https://sree-vaibavi-portfolio-1.vercel.app/">
+    
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sree-vaibavi-portfolio-1.vercel.app/">
+    <meta property="og:title" content="Sree Vaibavi V | Full-Stack Developer, DSA &amp; Defence-Tech">
+    <meta property="og:description" content="Explore projects, internships, hackathons, and certifications of Sree Vaibavi V.">
+    <meta property="og:image" content="https://sree-vaibavi-portfolio-1.vercel.app/assets/profile.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://sree-vaibavi-portfolio-1.vercel.app/">
+    <meta name="twitter:title" content="Sree Vaibavi V | Full-Stack Developer, DSA &amp; Defence-Tech">
+    <meta name="twitter:description" content="Explore projects, internships, hackathons, and certifications of Sree Vaibavi V.">
+    <meta name="twitter:image" content="https://sree-vaibavi-portfolio-1.vercel.app/assets/profile.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #090d16;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --bg-card-hover: rgba(51, 65, 85, 0.85);
+            --accent-gold: #fbbf24;
+            --accent-amber: #f59e0b;
+            --accent-glow: rgba(251, 191, 36, 0.25);
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(251, 191, 36, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        :where(a, button, input, textarea):focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 3px;
+        }
+
+        /* Ambient Glow Backgrounds */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -10%;
+            right: -10%;
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.07) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8%;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span {
+            color: var(--accent-gold);
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            position: relative;
+            padding: 6px 0;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-gold);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            color: #090d16 !important;
+            font-weight: 700 !important;
+            padding: 8px 18px !important;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4);
+        }
+        .nav-btn::after {
+            display: none !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            background: rgba(251, 191, 36, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-gold);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            padding-top: 140px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero-badge .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+            animation: pulse-dot 1.5s infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+        }
+
+        .hero-h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.6rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        .hero-h1 span {
+            background: linear-gradient(135deg, #fbbf24 20%, #f59e0b 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-role {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero-role strong {
+            color: #ffffff;
+        }
+
+        .hero-desc {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            color: #090d16;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px var(--accent-glow);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.4);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(30, 41, 59, 0.8);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.9);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 28px;
+            max-width: 520px;
+        }
+        .stat-item h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        .stat-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Profile Image Container */
+        .profile-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .profile-card {
+            position: relative;
+            width: 340px;
+            height: 440px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            padding: 10px;
+            border: 2px solid var(--border-gold);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(251, 191, 36, 0.15);
+            transition: transform 0.4s ease;
+        }
+        .profile-card:hover {
+            transform: translateY(-6px) rotate(1deg);
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .profile-badge-floating {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            padding: 10px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            animation: float 4s ease-in-out infinite alternate;
+        }
+        .profile-badge-floating i {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+        .badge-pos-1 {
+            bottom: -15px;
+            left: -20px;
+        }
+        .badge-pos-2 {
+            top: 25px;
+            right: -25px;
+            animation-delay: -2s;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+        }
+        .glass-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(251, 191, 36, 0.08);
+        }
+
+        /* About & Education Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .about-bio-text {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .highlights-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .highlights-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .highlights-list li i {
+            color: var(--accent-gold);
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .edu-card {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 20px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent-gold);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-gold);
+            transition: transform 0.2s ease;
+        }
+        .edu-card:hover {
+            transform: translateX(4px);
+        }
+        .edu-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .edu-details h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .edu-details .inst {
+            color: var(--accent-blue);
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .edu-details .meta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .edu-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            bottom: 20px;
+            left: 24px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-gold), rgba(251, 191, 36, 0.1));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 36px;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 14px;
+            top: 24px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #090d16;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 0 12px var(--accent-gold);
+            z-index: 2;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .exp-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .exp-company {
+            color: var(--accent-gold);
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .exp-badge {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        .exp-date {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .exp-bullets {
+            list-style: none;
+            margin: 14px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .exp-bullets li {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            position: relative;
+            padding-left: 20px;
+        }
+        .exp-bullets li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .exp-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .tech-pill {
+            background: rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .link-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        .link-pill:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .project-type-tag {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .project-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Certifications Filter & Grid */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+        .filter-btn {
+            background: rgba(30, 41, 59, 0.6);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-gold);
+            color: #090d16;
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+            border-radius: 16px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+        .cert-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-4px);
+            background: rgba(51, 65, 85, 0.8);
+        }
+        .cert-issuer-badge {
+            font-size: 0.78rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .cert-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+        .cert-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .cert-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .cert-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            margin-top: auto;
+        }
+        .cert-link:hover {
+            color: var(--accent-gold);
+            text-decoration: underline;
+        }
+
+        /* Hackathons & Awards */
+        .hackathon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .hack-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--border-color);
+            padding: 22px;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+        .hack-card:hover {
+            border-color: var(--border-gold);
+            transform: translateY(-3px);
+        }
+        .hack-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .hack-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .hack-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .hack-info .tag {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            background: rgba(251, 191, 36, 0.1);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 28px;
+        }
+        .skill-group-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-tags-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-badge {
+            background: rgba(30, 41, 59, 0.9);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+        .skill-badge:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(51, 65, 85, 0.9);
+            transform: translateY(-2px);
+        }
+        .skill-badge i {
+            color: var(--accent-gold);
+        }
+
+        /* Profiles Grid */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .profile-link-card {
+            text-align: center;
+            padding: 32px 24px;
+        }
+        .profile-icon-circle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid var(--border-gold);
+            color: var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+        .profile-link-card:hover .profile-icon-circle {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--accent-gold);
+            color: #090d16;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            padding: 36px;
+        }
+        .contact-channel {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .channel-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .channel-details h5 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+        .channel-details p, .channel-details a {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            word-break: break-word;
+        }
+        .channel-details a:hover {
+            color: var(--accent-gold);
+        }
+
+        .quick-copy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+            transition: all 0.2s ease;
+        }
+        .quick-copy-btn:hover {
+            background: var(--accent-gold);
+            color: #090d16;
+        }
+
+        /* Contact Form */
+        .contact-form-card {
+            padding: 36px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--accent-gold);
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.15);
+        }
+        .form-textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .topic-chip {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .topic-chip:hover, .topic-chip.selected {
+            background: rgba(251, 191, 36, 0.18);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+            color: #090d16;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px var(--accent-glow);
+        }
+        .form-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e293b;
+            color: #ffffff;
+            border-left: 4px solid var(--accent-gold);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: #090d16;
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .footer-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.6);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: 1px solid var(--border-color);
+        }
+        .footer-icon:hover {
+            background: var(--accent-gold);
+            color: #090d16;
+            transform: translateY(-3px);
+        }
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .footer-text span {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-desc {
+                margin: 0 auto 32px;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .hero-stats {
+                margin: 0 auto;
+            }
+            .profile-wrapper {
+                order: -1;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #0f172a;
+                flex-direction: column;
+                padding: 24px;
+                gap: 18px;
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .nav-links.open {
+                transform: translateY(0);
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .hero-h1 {
+                font-size: 2.6rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .profile-card {
+                width: 280px;
+                height: 360px;
+            }
+            .badge-pos-1, .badge-pos-2 {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background glows -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Navigation Bar -->
+    <nav aria-label="Primary">
+        <a href="#" class="logo">
+            <span class="badge-dot"></span>
+            Sree Vaibavi <span>V</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Certifications</a>
+            <a href="#hackathons">Hackathons</a>
+            <a href="#skills">Skills</a>
+            <a href="#profiles">Profiles</a>
+            <a href="#contact" class="nav-btn">Contact Me</a>
+        </div>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+    </nav>
+
+    <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse"></span> Open to Internships &amp; Projects
+                    </div>
+                    <h1 class="hero-h1">
+                        Hi, I'm <span>Sree Vaibavi V</span>
+                    </h1>
+                    <div class="hero-role">
+                        <strong>Aspiring Software Engineer | Full-Stack, DSA &amp; Defence-Tech</strong> | CSE Student
+                    </div>
+                    <p class="hero-desc">
+                        Second-year Computer Science and Engineering student at Easwari Engineering College passionate about full-stack development, Data Structures &amp; Algorithms (DSA), cybersecurity, and defence-tech software. Experienced in building practical, impactful solutions through internships and 20+ hackathons.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="assets/Sree_Vaibavi_V_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary" download="Sree_Vaibavi_V_Resume.pdf">
+                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download Resume
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Let's Connect
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>6+</h3>
+                            <p>Internship Roles</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>17+</h3>
+                            <p>Certifications</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>20+</h3>
+                            <p>Hackathons</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-wrapper">
+                    <div class="profile-card">
+                        <img src="assets/profile.jpg" alt="Sree Vaibavi V" class="profile-img" onerror="this.onerror=null; this.src='profile.jpg';">
+                        <div class="profile-badge-floating badge-pos-1">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            <div>
+                                <span style="font-size:0.75rem; color:#94a3b8; display:block;">Focus Areas</span>
+                                Full-Stack, DSA &amp; Defence-Tech
+                            </div>
+                        </div>
+                        <div class="profile-badge-floating badge-pos-2">
+                            <i class="fa-solid fa-award" aria-hidden="true"></i>
+                            <div>
+                                <span style="font-size:0.75rem; color:#94a3b8; display:block;">Innovation</span>
+                                20+ Hackathons
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Background</span>
+                <h2 class="section-title">About Me &amp; Education</h2>
+                <p class="section-subtitle">Dedicated to bridging computer science fundamentals with practical, impactful engineering solutions.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card">
+                    <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 16px; font-weight: 700;">
+                        <i class="fa-solid fa-user-astronaut" style="color: var(--accent-gold); margin-right: 8px;" aria-hidden="true"></i>
+                        Who I Am
+                    </h3>
+                    <p class="about-bio-text">
+                        I am a second-year Computer Science and Engineering student and aspiring Software Engineer passionate about full-stack development, Data Structures &amp; Algorithms (DSA), cybersecurity, and defence-tech software.
+                    </p>
+                    <p class="about-bio-text">
+                        Through internships at <strong>NLC India Limited</strong>, <strong>Infosys Springboard</strong>, <strong>1M1B</strong>, <strong>CodeAlpha</strong>, and <strong>InternPe</strong>, alongside <strong>20+ hackathons</strong>, I enjoy designing scalable platforms, defence-tech software concepts, and data-driven sustainability tools.
+                    </p>
+                    <ul class="highlights-list">
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Building full-stack platforms with React.js, FastAPI &amp; PostgreSQL backed by strong DSA &amp; OOP skills</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Winner at Orion AI Project Display (IITM) and finalist/winner across 20+ hackathons &amp; DRDO iDEX challenges</li>
+                        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Active Model United Nations (MUN) Club Member focused on research, negotiation, and public speaking</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 16px; font-weight: 700;">
+                        <i class="fa-solid fa-graduation-cap" style="color: var(--accent-gold); margin-right: 8px;" aria-hidden="true"></i>
+                        Academic Journey &amp; Leadership
+                    </h3>
+
+                    <!-- Degree -->
+                    <div class="edu-card">
+                        <div class="edu-icon"><i class="fa-solid fa-university" aria-hidden="true"></i></div>
+                        <div class="edu-details">
+                            <h4>Bachelor of Engineering (B.E.)</h4>
+                            <div class="inst">Easwari Engineering College, Chennai, India</div>
+                            <div class="meta">
+                                <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Aug 2025 – Expected May 2029</span> • 
+                                <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Chennai, India</span>
+                            </div>
+                            <p>Computer Science and Engineering. Focused on full-stack development, DSA, and technical innovation challenges.</p>
+                        </div>
+                    </div>
+
+                    <!-- Leadership & MUN -->
+                    <div class="edu-card">
+                        <div class="edu-icon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i></div>
+                        <div class="edu-details">
+                            <h4>Model United Nations (MUN) Club Member</h4>
+                            <div class="inst">Leadership &amp; Activities</div>
+                            <p>Participated in discussions, debates, and collaborative activities focused on research, negotiation, and public speaking.</p>
+                        </div>
+                    </div>
+
+                    <!-- High School -->
+                    <div class="edu-card" style="margin-bottom: 0;">
+                        <div class="edu-icon"><i class="fa-solid fa-school" aria-hidden="true"></i></div>
+                        <div class="edu-details">
+                            <h4>Higher Secondary Certificate (12th Grade - PCMB)</h4>
+                            <div class="inst">Vanavani Matriculation Higher Secondary School</div>
+                            <div class="meta">
+                                <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2023 – 2025</span> • 
+                                <span><i class="fa-solid fa-star" style="color:var(--accent-gold);" aria-hidden="true"></i> Grade: First Class</span>
+                            </div>
+                            <p>Physics, Chemistry, Mathematics, and Biology (PCMB) stream with first-class academic standing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Internships -->
+    <section id="experience" style="background: rgba(15, 23, 42, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Work History</span>
+                <h2 class="section-title">Internships & Professional Experience</h2>
+                <p class="section-subtitle">Hands-on industry exposure across full-stack development, cybersecurity, and data visualization.</p>
+            </div>
+
+            <div class="timeline">
+
+                <!-- NLC India Limited -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">Full-Stack Development Intern</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-industry" aria-hidden="true"></i> NLC India Limited
+                                    <span class="exp-badge">Internship</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i> India
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Worked as a <strong>Full-Stack Development Intern</strong> at <strong>NLC India Limited</strong>, contributing to end-to-end web application development, responsive user interfaces, and backend API integration.</li>
+                            <li>Applied full-stack software engineering practices, structured database workflows, and collaborative debugging across development tasks.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">Full-Stack Development</span>
+                                <span class="tech-pill">Frontend UI</span>
+                                <span class="tech-pill">Backend APIs</span>
+                                <span class="tech-pill">Databases</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infosys Springboard -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">Full-Stack Development Intern</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-building"></i> Infosys Springboard
+                                    <span class="exp-badge">Virtual Internship 7.0</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-regular fa-calendar"></i> Jul 2026 – Sep 2026 | Remote
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Selected as intern in <strong>Infosys Springboard Virtual Internship 7.0</strong> specialized under the domain <strong>Python Programming</strong>.</li>
+                            <li>Engineered a full-stack <strong>Subscription Management & Automated Billing Platform</strong> with FastAPI, React.js, and PostgreSQL, streamlining subscription life cycles and securing REST APIs via JWT authentication.</li>
+                            <li>Built an intuitive React.js Admin Control Center featuring revenue analytics, customer ledgers, and audit-log monitoring; performed load and stress testing using Locust and k6.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">FastAPI</span>
+                                <span class="tech-pill">React.js</span>
+                                <span class="tech-pill">PostgreSQL</span>
+                                <span class="tech-pill">JWT</span>
+                                <span class="tech-pill">Locust & k6</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Position/2927167137/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="link-pill">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Verified Position Record
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1M1B AI Sustainability -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">AI Sustainability Intern</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-leaf"></i> 1M1B (1 Million for 1 Billion)
+                                    <span class="exp-badge">Internship</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-regular fa-calendar"></i> May 2026 – Jun 2026 | Remote
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Researched and analyzed environmental impact datasets to execute sustainability awareness campaigns reaching diverse target demographics.</li>
+                            <li>Coordinated virtual community initiatives and webinars that accelerated public awareness around climate change mitigation and conservation efforts.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">AI for Impact</span>
+                                <span class="tech-pill">Data Analytics</span>
+                                <span class="tech-pill">Sustainability</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Position/2966400357/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="link-pill">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CodeAlpha Cyber Security -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">Cyber Security Intern</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-shield-halved"></i> CodeAlpha
+                                    <span class="exp-badge">Virtual Internship</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-regular fa-calendar"></i> May 2026 | Remote
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Completed a comprehensive 1-month Virtual Cyber Security Internship gaining hands-on exposure to network defense protocols, threat analysis, and secure coding practices.</li>
+                            <li>Demonstrated analytical problem-solving in security drills; successfully received both Certificate of Completion and Letter of Recommendation.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">Cybersecurity</span>
+                                <span class="tech-pill">Network Defense</span>
+                                <span class="tech-pill">Threat Assessment</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/" target="_blank" class="link-pill">
+                                <i class="fa-solid fa-certificate"></i> Verified Completion & LOR
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- InternPe Web Dev -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">Web Development Intern</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-code"></i> InternPe
+                                    <span class="exp-badge">Internship</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-regular fa-calendar"></i> May 2026 – Jun 2026 | Remote
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Designed and developed modern responsive front-end web components adhering to accessibility, cross-browser compatibility, and clean modular code architecture.</li>
+                            <li>Integrated interactive JavaScript utilities and refined styling systems for web applications.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">HTML5 / CSS3</span>
+                                <span class="tech-pill">JavaScript</span>
+                                <span class="tech-pill">Responsive Design</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Position/2929610843/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="link-pill">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Completion Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1M1B Project Intern -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card">
+                        <div class="exp-header">
+                            <div>
+                                <h3 class="exp-title">Green Intern — Sustainability Dashboard</h3>
+                                <div class="exp-company">
+                                    <i class="fa-solid fa-chart-line"></i> 1M1B (1 Million for 1 Billion)
+                                    <span class="exp-badge">Green Internship</span>
+                                </div>
+                            </div>
+                            <div class="exp-date">
+                                <i class="fa-regular fa-calendar"></i> Feb 2026 – Mar 2026 | Remote
+                            </div>
+                        </div>
+                        <ul class="exp-bullets">
+                            <li>Developed a sustainability-focused analytical dashboard to visualize multi-product life cycle impacts and environmental footprints.</li>
+                            <li>Engineered automated data collection, cleaning, and interactive visualization charts to empower data-driven green decisions.</li>
+                        </ul>
+                        <div class="exp-footer">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                                <span class="tech-pill">Data Visualization</span>
+                                <span class="tech-pill">Life Cycle Analysis</span>
+                                <span class="tech-pill">Dashboarding</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/edit/forms/position/2846707581/" target="_blank" class="link-pill">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Position Record
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Featured Work</span>
+                <h2 class="section-title">Academic &amp; Personal Projects</h2>
+                <p class="section-subtitle">Real-world software concepts and applications engineered for defence-tech, enterprise SaaS, sustainability, sports, and civic governance.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 0: RakshaNet -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">Defence-Tech Software</span>
+                        <h3 class="project-name">RakshaNet</h3>
+                        <p class="project-desc">
+                            Developed a defence-tech software project concept focused on enhancing safety, rapid coordination, and situational awareness in sensitive border regions.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">Defence-Tech</span>
+                            <span class="tech-pill">Situational Awareness</span>
+                            <span class="tech-pill">Border Safety</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-brands fa-github"></i> View Details on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 1 -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">Enterprise / Full-Stack</span>
+                        <h3 class="project-name">Subscription Management &amp; Automated Billing Platform</h3>
+                        <p class="project-desc">
+                            Full-stack SaaS billing platform built during the Infosys Springboard internship featuring subscription lifecycle management, automated billing workflows, JWT-secured FastAPI endpoints, PostgreSQL, admin analytics, and k6/Locust load testing.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">FastAPI</span>
+                            <span class="tech-pill">React.js</span>
+                            <span class="tech-pill">PostgreSQL</span>
+                            <span class="tech-pill">JWT</span>
+                            <span class="tech-pill">Locust &amp; k6</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-brands fa-github"></i> View Code on GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">Data Science &amp; Sustainability</span>
+                        <h3 class="project-name">Multi-Product Life Cycle Analysis &amp; Sustainability Dashboard</h3>
+                        <p class="project-desc">
+                            Interactive environmental sustainability dashboard created with 1M1B to analyze and visualize environmental footprints and resource impacts across multiple product life cycles.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Data Analytics</span>
+                            <span class="tech-pill">Life Cycle Assessment</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-solid fa-chart-pie"></i> Explore Dashboard
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">AI &amp; Social Impact</span>
+                        <h3 class="project-name">AthleteLink AI — Smart Sports Talent Network</h3>
+                        <p class="project-desc">
+                            Smart sports talent network concept connecting aspiring athletes with coaches, trials, scholarships, and sports opportunities across India.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">AI Matching</span>
+                            <span class="tech-pill">Web Platform</span>
+                            <span class="tech-pill">Talent Discovery</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-brands fa-github"></i> Repository
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">CivicTech &amp; Smart Cities</span>
+                        <h3 class="project-name">UrbanEye — Civic Issue Reporting Platform</h3>
+                        <p class="project-desc">
+                            Civic issue reporting platform concept enabling citizens to report local infrastructure and urban issues with location details to support identification, prioritization, and municipal action.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">CivicTech</span>
+                            <span class="tech-pill">Location Reporting</span>
+                            <span class="tech-pill">Analytics</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-brands fa-github"></i> View Project
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 5 -->
+                <article class="glass-card project-card">
+                    <div>
+                        <span class="project-type-tag">GovTech &amp; Public Welfare</span>
+                        <h3 class="project-name">SchemeConnect India</h3>
+                        <p class="project-desc">
+                            Citizen-centric platform concept helping people easily discover relevant central and state government welfare schemes through automated eligibility screening and smart guides.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;">
+                            <span class="tech-pill">GovTech</span>
+                            <span class="tech-pill">Eligibility Engine</span>
+                            <span class="tech-pill">Public Welfare</span>
+                        </div>
+                        <a href="https://github.com/SreeVaibavi" target="_blank" rel="noopener noreferrer" class="link-pill">
+                            <i class="fa-brands fa-github"></i> View Details
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Credentials Section -->
+    <section id="certificates" style="background: rgba(15, 23, 42, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Continuous Learning</span>
+                <h2 class="section-title">Certifications & Credentials</h2>
+                <p class="section-subtitle">Verified technical proficiencies across cloud architecture, AI prompting, cybersecurity, and coding.</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs" role="group" aria-label="Filter certifications by category">
+                <button type="button" class="filter-btn active" aria-pressed="true" onclick="filterCerts('all', this)">All Credentials (17)</button>
+                <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCerts('cloud', this)">Cloud &amp; DevOps</button>
+                <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCerts('ai', this)">AI &amp; Prompting</button>
+                <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCerts('cyber', this)">Cybersecurity &amp; Networking</button>
+                <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCerts('dev', this)">Python &amp; Web Dev</button>
+            </div>
+
+            <div class="cert-grid" id="certGrid">
+                
+                <!-- Kubernetes -->
+                <div class="cert-card" data-category="cloud">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-docker"></i> Udemy</div>
+                        <h3 class="cert-title">Kubernetes Certified Training</h3>
+                        <div class="cert-meta">Issued Jun 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Kubernetes</span>
+                            <span class="tech-pill">Cloud Computing</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/safety/go/?url=ude%2Emy%2FUC-2ed0a28a-1781-4f53-befc-d2888cb1ed47&urlhash=_K3o" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Show Credential
+                    </a>
+                </div>
+
+                <!-- Tata Cybersecurity -->
+                <div class="cert-card" data-category="cyber">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-shield-virus"></i> Forage / Tata</div>
+                        <h3 class="cert-title">Cybersecurity Analyst Job Simulation</h3>
+                        <div class="cert-meta">Issued Jun 2026 • ID: DD9BZPPKvDfyMXQrg</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Threat Analysis</span>
+                            <span class="tech-pill">Security Ops</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/safety/go/?url=https%3A%2F%2Fwww%2Etheforage%2Ecom%2Fcompletion-certificates%2FifobHAoMjQs9s6bKS%2Fgmf3ypEXBj2wvfQWC_ifobHAoMjQs9s6bKS_6a29ac0d4ef63ecc667a3e1c_1781118095516_completion_certificate%2Epdf&urlhash=_sI0" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+                    </a>
+                </div>
+
+                <!-- AWS Cloud Practitioner -->
+                <div class="cert-card" data-category="cloud">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-aws"></i> Amazon Web Services (AWS)</div>
+                        <h3 class="cert-title">AWS Cloud Practitioner Essentials</h3>
+                        <div class="cert-meta">Issued Dec 2025</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">AWS Core Services</span>
+                            <span class="tech-pill">Cloud Security</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1873808389/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Show Credential
+                    </a>
+                </div>
+
+                <!-- Python Foundation -->
+                <div class="cert-card" data-category="dev">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-python"></i> Infosys Springboard</div>
+                        <h3 class="cert-title">Python Foundation Certification</h3>
+                        <div class="cert-meta">Issued Apr 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Algorithms</span>
+                        </div>
+                    </div>
+                    <a href="https://verify.onwingspan.com" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Verify Wingspan
+                    </a>
+                </div>
+
+                <!-- 1M1B Prompting -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> IBM SkillsBuild / 1M1B</div>
+                        <h3 class="cert-title">Master the Art of Prompting</h3>
+                        <div class="cert-meta">Issued May 2026 • ID: PLAN-DE0F65478820</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Prompt Engineering</span>
+                            <span class="tech-pill">GenAI</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/199991349/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Show Credential
+                    </a>
+                </div>
+
+                <!-- Cisco Network Defense -->
+                <div class="cert-card" data-category="cyber">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-network-wired"></i> Cisco Networking Academy</div>
+                        <h3 class="cert-title">Network Defense</h3>
+                        <div class="cert-meta">Issued May 2026 • ID: 5007a650-8b93</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Networking</span>
+                            <span class="tech-pill">Defense Protocols</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1273855893/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Show Credential
+                    </a>
+                </div>
+
+                <!-- IBM Vibe Coding -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-microchip"></i> IBM SkillsBuild</div>
+                        <h3 class="cert-title">Turn Ideas Into Prototypes With Vibe Coding</h3>
+                        <div class="cert-meta">Issued Feb 2026 • ID: ALM-COURSE_4061457</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Prototyping</span>
+                            <span class="tech-pill">Rapid AI Dev</span>
+                        </div>
+                    </div>
+                    <a href="https://skills.yourlearning.ibm.com/certificate/share/32dc88c979ewogICJvYmplY3RJZCIgOiAiQUxNLUNPVVJTRV80MDYxNDU3IiwKICAibGVhcm5lckNOVU0iIDogIjcwODIxNzlSRUciLAogICJvYmplY3RUeXBlIiA6ICJBQ1RJVklUWSIKfQ2efcb2dc65-10" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View IBM Credential
+                    </a>
+                </div>
+
+                <!-- EY & Microsoft AI Passport -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-microsoft"></i> EY & Microsoft</div>
+                        <h3 class="cert-title">AI Skills Passport</h3>
+                        <div class="cert-meta">Issued Feb 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">AI Ethics</span>
+                            <span class="tech-pill">Enterprise AI</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1382019369/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Show Credential
+                    </a>
+                </div>
+
+                <!-- TechA Azure Cloud -->
+                <div class="cert-card" data-category="cloud">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-microsoft"></i> Infosys Springboard</div>
+                        <h3 class="cert-title">TechA Cloud Computing using Microsoft Azure</h3>
+                        <div class="cert-meta">Issued Mar 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Azure Services</span>
+                            <span class="tech-pill">Cloud Admin</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1185263802/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Certificate of Achievement
+                    </a>
+                </div>
+
+                <!-- Cloud Tech Infosys -->
+                <div class="cert-card" data-category="cloud">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-cloud"></i> Infosys Springboard</div>
+                        <h3 class="cert-title">Cloud Technologies</h3>
+                        <div class="cert-meta">Issued Mar 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Cloud Architectures</span>
+                            <span class="tech-pill">Virtualization</span>
+                        </div>
+                    </div>
+                    <a href="https://verify.onwingspan.com" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Wingspan Verification
+                    </a>
+                </div>
+
+                <!-- NPTEL Joy of Computing Python -->
+                <div class="cert-card" data-category="dev">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-graduation-cap"></i> NPTEL / IIT</div>
+                        <h3 class="cert-title">The Joy of Computing Using Python</h3>
+                        <div class="cert-meta">Issued May 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Python Core</span>
+                            <span class="tech-pill">Computational Logic</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/209539159/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View NPTEL Certificate
+                    </a>
+                </div>
+
+                <!-- NPTEL Soft Skills -->
+                <div class="cert-card" data-category="dev">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-comments"></i> NPTEL / IIT</div>
+                        <h3 class="cert-title">Enhancing Soft Skills and Personality</h3>
+                        <div class="cert-meta">Issued May 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Communication</span>
+                            <span class="tech-pill">Leadership</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/209615888/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View NPTEL Certificate
+                    </a>
+                </div>
+
+                <!-- Cisco HTML Essentials -->
+                <div class="cert-card" data-category="dev">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-brands fa-html5"></i> Cisco Networking Academy</div>
+                        <h3 class="cert-title">HTML Essentials & Front-End</h3>
+                        <div class="cert-meta">Issued Oct 2025 • Credly Badge</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">HTML5</span>
+                            <span class="tech-pill">JavaScript Basics</span>
+                        </div>
+                    </div>
+                    <a href="https://www.credly.com/badges/4bf7f4fa-7aff-4479-b211-0c05d60cf5b0" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Credly Verified Badge
+                    </a>
+                </div>
+
+                <!-- HP AI for Beginners -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-brain"></i> HP LIFE</div>
+                        <h3 class="cert-title">AI for Beginners</h3>
+                        <div class="cert-meta">Issued Dec 2025</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">AI Foundations</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1610778283/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+                    </a>
+                </div>
+
+                <!-- UWA Hack for Impact -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-trophy"></i> Univ. of Western Australia</div>
+                        <h3 class="cert-title">UWA Hack for Impact 2026</h3>
+                        <div class="cert-meta">Issued Apr 2026</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Impact Innovation</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/367889067/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+                    </a>
+                </div>
+
+                <!-- Infosys AI -->
+                <div class="cert-card" data-category="ai">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-robot"></i> Infosys Springboard</div>
+                        <h3 class="cert-title">Artificial Intelligence Foundation</h3>
+                        <div class="cert-meta">Issued Mar 2025</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">AI Principles</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/Certifications/1103087816/treasury/?profileId=ACoAAF277-YBcnbPeCy9Fj_JmgZ8hRUTBf6ZZxI" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Certificate
+                    </a>
+                </div>
+
+                <!-- Cisco Academy -->
+                <div class="cert-card" data-category="cyber">
+                    <div>
+                        <div class="cert-issuer-badge"><i class="fa-solid fa-shield"></i> Cisco Networking Academy</div>
+                        <h3 class="cert-title">Front-End & AI Fundamentals</h3>
+                        <div class="cert-meta">Issued Dec 2025</div>
+                        <div class="cert-skills">
+                            <span class="tech-pill">Front-End</span>
+                            <span class="tech-pill">Fundamentals of AI</span>
+                        </div>
+                    </div>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/overlay/817548140/skill-associations-details/?associationType=certifications" target="_blank" class="cert-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View Details
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Hackathons & Achievements -->
+    <section id="hackathons">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Competitions &amp; Milestones</span>
+                <h2 class="section-title">Hackathon Experience</h2>
+                <p class="section-subtitle">Participated in 20+ hackathons and innovation challenges, solving high-impact problems under tight deadlines.</p>
+            </div>
+
+            <div class="hackathon-grid">
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #fbbf24; background: rgba(251, 191, 36, 0.16);"><i class="fa-solid fa-crown" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Orion AI Project Display, IITM</h4>
+                        <p>Winner (Open Domain) 🏆</p>
+                        <span class="tag">1st Place Winner</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.15);"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Startathon, Saveetha Engineering College</h4>
+                        <p>Second Place Winner 🥈</p>
+                        <span class="tag">Award Winner</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.15);"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Spin.Design.Build.Sell</h4>
+                        <p>Second Place Winner 🥈</p>
+                        <span class="tag">Award Winner</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #f59e0b; background: rgba(245, 158, 11, 0.15);"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Rupees to Reality, Startup Peravai</h4>
+                        <p>Second Place Winner 🥈</p>
+                        <span class="tag">Award Winner</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #10b981; background: rgba(16, 185, 129, 0.15);"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Green Hack 3.0</h4>
+                        <p>Shortlisted for the Final Round | Sep 2026</p>
+                        <span class="tag">Finalist</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #38bdf8; background: rgba(56, 189, 248, 0.15);"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>iDEX Open Challenge (DRDO)</h4>
+                        <p>Defence Innovation Challenge</p>
+                        <span class="tag">Defence-Tech</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon" style="color: #818cf8; background: rgba(129, 140, 248, 0.15);"><i class="fa-solid fa-cube" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Mystery Box Hackathon</h4>
+                        <p>Top 15 Teams</p>
+                        <span class="tag">Top 15 Finalist</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-brands fa-samsung" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Samsung Hack for Tomorrow</h4>
+                        <p>Jun 2026</p>
+                        <span class="tag">National Hackathon</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>UWA Hack for Impact</h4>
+                        <p>University of Western Australia | Apr 2026</p>
+                        <span class="tag">Global Challenge</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>MSME Idea Hackathon 6.0</h4>
+                        <p>Jul 2026</p>
+                        <span class="tag">Govt Innovation</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>HackHertz</h4>
+                        <p>Feb 2026</p>
+                        <span class="tag">Competitive Hackathon</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>ISTE Hackathon</h4>
+                        <p>2026</p>
+                        <span class="tag">Technical Challenge</span>
+                    </div>
+                </article>
+
+                <article class="hack-card">
+                    <div class="hack-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></div>
+                    <div class="hack-info">
+                        <h4>Unboxed Fabric Hackathon</h4>
+                        <p>2026</p>
+                        <span class="tag">Product Design</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background: rgba(15, 23, 42, 0.4);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Core Competencies</span>
+                <h2 class="section-title">Technical &amp; Professional Skills</h2>
+                <p class="section-subtitle">A balanced toolkit combining modern software development stacks, DSA fundamentals, and structured collaboration.</p>
+            </div>
+
+            <div class="skills-container">
+                <!-- Technical Skills -->
+                <div class="glass-card">
+                    <h3 class="skill-group-title">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i> Technical Stack
+                    </h3>
+                    <div class="skill-tags-wrapper">
+                        <span class="skill-badge"><i class="fa-brands fa-python" aria-hidden="true"></i> Python</span>
+                        <span class="skill-badge"><i class="fa-brands fa-java" aria-hidden="true"></i> Java</span>
+                        <span class="skill-badge"><i class="fa-solid fa-c" aria-hidden="true"></i> C</span>
+                        <span class="skill-badge"><i class="fa-solid fa-code" aria-hidden="true"></i> C++</span>
+                        <span class="skill-badge"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+                        <span class="skill-badge"><i class="fa-solid fa-database" aria-hidden="true"></i> SQL &amp; PostgreSQL</span>
+                        <span class="skill-badge"><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</span>
+                        <span class="skill-badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> FastAPI</span>
+                        <span class="skill-badge"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5 &amp; CSS3</span>
+                        <span class="skill-badge"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> REST APIs &amp; JWT</span>
+                        <span class="skill-badge"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Data Structures &amp; Algorithms (DSA)</span>
+                        <span class="skill-badge"><i class="fa-solid fa-cubes" aria-hidden="true"></i> Object-Oriented Programming</span>
+                        <span class="skill-badge"><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</span>
+                        <span class="skill-badge"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Locust &amp; k6</span>
+                        <span class="skill-badge"><i class="fa-brands fa-docker" aria-hidden="true"></i> Kubernetes</span>
+                        <span class="skill-badge"><i class="fa-brands fa-aws" aria-hidden="true"></i> AWS &amp; Azure</span>
+                        <span class="skill-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cybersecurity</span>
+                        <span class="skill-badge"><i class="fa-solid fa-bug" aria-hidden="true"></i> Debugging &amp; Testing</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="glass-card">
+                    <h3 class="skill-group-title">
+                        <i class="fa-solid fa-users-gear" aria-hidden="true"></i> Leadership &amp; Professional Skills
+                    </h3>
+                    <div class="skill-tags-wrapper">
+                        <span class="skill-badge"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Problem-Solving</span>
+                        <span class="skill-badge"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Teamwork &amp; Collaboration</span>
+                        <span class="skill-badge"><i class="fa-solid fa-comments" aria-hidden="true"></i> Communication</span>
+                        <span class="skill-badge"><i class="fa-solid fa-crown" aria-hidden="true"></i> Leadership</span>
+                        <span class="skill-badge"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Research &amp; Analysis</span>
+                        <span class="skill-badge"><i class="fa-solid fa-gavel" aria-hidden="true"></i> Debate &amp; Negotiation</span>
+                        <span class="skill-badge"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Public Speaking (MUN)</span>
+                        <span class="skill-badge"><i class="fa-solid fa-clock" aria-hidden="true"></i> Time Management</span>
+                        <span class="skill-badge"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Adaptability</span>
+                        <span class="skill-badge"><i class="fa-solid fa-brain" aria-hidden="true"></i> Critical Thinking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiles Section -->
+    <section id="profiles">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Find Me Online</span>
+                <h2 class="section-title">Coding & Professional Profiles</h2>
+                <p class="section-subtitle">Check out my repositories, open-source commits, and coding problem milestones.</p>
+            </div>
+
+            <div class="profiles-grid">
+                <!-- LinkedIn -->
+                <div class="glass-card profile-link-card">
+                    <div class="profile-icon-circle"><i class="fa-brands fa-linkedin-in"></i></div>
+                    <h3 style="color:#fff; font-size:1.3rem; margin-bottom:8px; font-weight:700;">LinkedIn</h3>
+                    <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:20px;">Connect for professional opportunities, career updates, and verified recommendations.</p>
+                    <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/" target="_blank" class="btn-primary" style="padding:10px 22px; font-size:0.9rem;">
+                        <i class="fa-brands fa-linkedin"></i> View LinkedIn
+                    </a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="glass-card profile-link-card">
+                    <div class="profile-icon-circle"><i class="fa-brands fa-github"></i></div>
+                    <h3 style="color:#fff; font-size:1.3rem; margin-bottom:8px; font-weight:700;">GitHub</h3>
+                    <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:20px;">Browse repositories, web application codebases, and hackathon project prototypes.</p>
+                    <a href="https://github.com/SreeVaibavi" target="_blank" class="btn-primary" style="padding:10px 22px; font-size:0.9rem;">
+                        <i class="fa-brands fa-github"></i> Visit GitHub
+                    </a>
+                </div>
+
+                <!-- LeetCode -->
+                <div class="glass-card profile-link-card">
+                    <div class="profile-icon-circle"><i class="fa-solid fa-code"></i></div>
+                    <h3 style="color:#fff; font-size:1.3rem; margin-bottom:8px; font-weight:700;">LeetCode</h3>
+                    <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:20px;">Tracking algorithmic problem-solving milestones in Python, Java, and Data Structures.</p>
+                    <a href="https://leetcode.com/u/sree_vaibavi2007/" target="_blank" class="btn-primary" style="padding:10px 22px; font-size:0.9rem;">
+                        <i class="fa-solid fa-terminal"></i> View LeetCode
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top-Notch Contact Section -->
+    <section id="contact" style="background: rgba(15, 23, 42, 0.6);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Let's Connect</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Whether you have an internship opportunity, project idea, or just want to connect — feel free to drop a message!</p>
+            </div>
+
+            <div class="contact-wrapper">
+                
+                <!-- Contact Info Card -->
+                <div class="glass-card contact-info-card">
+                    <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 24px; font-weight: 700;">
+                        Contact Information
+                    </h3>
+
+                    <!-- Email -->
+                    <div class="contact-channel">
+                        <div class="channel-icon"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="channel-details">
+                            <h5>Email Address</h5>
+                            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                                <a href="mailto:sreevaibavi.v07@gmail.com" id="emailText">sreevaibavi.v07@gmail.com</a>
+                                <button class="quick-copy-btn" onclick="copyEmail()" title="Copy Email">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <div style="margin-top: 4px;">
+                                <a href="mailto:sreevaibavi.v@gmail.com" style="color:var(--text-secondary); font-size:0.88rem;">Alt: sreevaibavi.v@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn & Professional Network -->
+                    <div class="contact-channel">
+                        <div class="channel-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <div class="channel-details">
+                            <h5>LinkedIn Networking</h5>
+                            <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/" target="_blank">
+                                Connect on LinkedIn
+                            </a>
+                            <div style="font-size:0.8rem; color:var(--accent-gold); margin-top:2px;">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Direct Message on LinkedIn
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="contact-channel">
+                        <div class="channel-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="channel-details">
+                            <h5>Current Location</h5>
+                            <p>Chennai, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+
+                    <!-- Availability Badge -->
+                    <div style="margin-top: 30px; padding: 16px; background: rgba(56, 189, 248, 0.08); border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.2); display: flex; align-items: center; gap: 12px;">
+                        <i class="fa-solid fa-bolt" style="color: var(--accent-blue); font-size: 1.2rem;"></i>
+                        <div>
+                            <div style="color: #fff; font-size: 0.9rem; font-weight: 700;">Fast Response Time</div>
+                            <div style="color: var(--text-secondary); font-size: 0.8rem;">I usually respond to emails and messages within 24 hours.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Interactive Message Box -->
+                <div class="contact-form-card">
+                    <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 8px; font-weight: 700;">
+                        Send Me a Direct Message
+                    </h3>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+                        Select a topic or type your custom message below:
+                    </p>
+
+                    <!-- Quick Topic Chips -->
+                    <div class="topic-chips" id="topicChips">
+                        <span class="topic-chip selected" onclick="selectTopic(this, '💼 Internship Opportunity')">💼 Internship</span>
+                        <span class="topic-chip" onclick="selectTopic(this, '🤝 Project Collaboration')">🤝 Collaboration</span>
+                        <span class="topic-chip" onclick="selectTopic(this, '🏆 Hackathon Team')">🏆 Hackathon</span>
+                        <span class="topic-chip" onclick="selectTopic(this, '👋 General Inquiry')">👋 Just saying Hi!</span>
+                    </div>
+
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="userName">Your Full Name <span style="color:var(--accent-gold)">*</span></label>
+                            <input type="text" id="userName" class="form-input" placeholder="e.g. Alex Morgan" autocomplete="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="userEmail">Your Email Address <span style="color:var(--accent-gold)">*</span></label>
+                            <input type="email" id="userEmail" class="form-input" placeholder="alex@company.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="userSubject">Subject</label>
+                            <input type="text" id="userSubject" class="form-input" value="💼 Internship Opportunity" placeholder="Subject...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="userMessage">Your Message <span style="color:var(--accent-gold)">*</span></label>
+                            <textarea id="userMessage" class="form-textarea" placeholder="Hi Sree Vaibavi, I came across your portfolio and would love to discuss..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn" id="submitBtn">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Send Message Directly
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Toast Alert Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check" style="color: var(--accent-gold); font-size: 1.3rem;" aria-hidden="true"></i>
+        <span id="toastMsg">Message prepared successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/sree-vaibavi-v-1727b037a/" target="_blank" class="footer-icon" title="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/SreeVaibavi" target="_blank" class="footer-icon" title="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://leetcode.com/u/sree_vaibavi2007/" target="_blank" class="footer-icon" title="LeetCode">
+                    <i class="fa-solid fa-terminal"></i>
+                </a>
+                <a href="mailto:sreevaibavi.v07@gmail.com" class="footer-icon" title="Email Me">
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
+            </div>
+            <p class="footer-text">
+                Designed & Engineered with passion by <span>Sree Vaibavi V</span> © 2026. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            const icon = mobileToggle.querySelector('i');
+            if (isOpen) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile nav on item click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
+                mobileToggle.querySelector('i').classList.remove('fa-xmark');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Topic Selector Chips
+        function selectTopic(el, topicName) {
+            document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('userSubject').value = topicName;
+        }
+
+        // Copy Email to Clipboard
+        function copyEmail() {
+            const email = "sreevaibavi.v07@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                showToast("Email copied to clipboard: " + email);
+            }).catch(() => {
+                showToast("Email: " + email);
+            });
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const subject = document.getElementById('userSubject').value.trim() || 'New Portfolio Message';
+            const message = document.getElementById('userMessage').value.trim();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing Email...';
+            submitBtn.disabled = true;
+
+            const fullBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
+            const mailtoUrl = `mailto:sreevaibavi.v07@gmail.com?subject=${encodeURIComponent(subject)}&body=${fullBody}`;
+
+            setTimeout(() => {
+                window.location.href = mailtoUrl;
+                showToast("Opening your email client to send message to Sree Vaibavi!");
+                submitBtn.innerHTML = '<i class="fa-regular fa-paper-plane"></i> Send Message Directly';
+                submitBtn.disabled = false;
+                document.getElementById('contactForm').reset();
+            }, 700);
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Certification Category Filter
+        function filterCerts(category, clickedBtn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+            const activeBtn = clickedBtn || (typeof event !== 'undefined' && event.target);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.setAttribute('aria-pressed', 'true');
+            }
+
+            const certs = document.querySelectorAll('.cert-card');
+            certs.forEach(cert => {
+                if (category === 'all' || cert.getAttribute('data-category') === category) {
+                    cert.style.display = 'flex';
+                } else {
+                    cert.style.display = 'none';
+                }
+            });
+        }
+
+        // Active Navigation Highlighter on Scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navA = document.querySelectorAll('.nav-links a:not(.nav-btn)');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navA.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
